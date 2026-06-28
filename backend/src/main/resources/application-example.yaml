@@ -1,0 +1,101 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: backend
+
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tombstone
+    username: your_db_username
+    password: your_db_password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 600000
+      connection-timeout: 30000
+      max-lifetime: 1800000
+
+  jackson:
+    default-property-inclusion: non_null
+
+  mail:
+    host: smtp.qq.com
+    port: 587
+    username: your_email@example.com
+    password: your_email_password
+    default-encoding: UTF-8
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: # 如果有密码则填写
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+  sql:
+    init:
+      mode: always
+      data-locations:
+        - classpath:sql/roles.sql
+        - classpath:sql/users.sql
+        - classpath:sql/branches.sql
+        - classpath:sql/user_branch_roles.sql
+        - classpath:sql/used_invite_code.sql
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  mapper-locations: classpath*:/mapper/**/*.xml
+
+logging:
+  level:
+    root: info
+    com.tombstone.backend: debug
+    com.baomidou.mybatisplus: debug
+    org.mybatis: debug
+    org.springframework.jdbc.core: debug
+  file:
+    name: ./logs/application.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 1GB
+      file-name-pattern: ./logs/application-%d{yyyy-MM-dd}.%i.log
+  pattern:
+    file: "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━%n【时间】%d{yyyy-MM-dd HH:mm:ss.SSS}%n【级别】%-5level%n【线程】%thread%n【位置】%logger{60}%n【消息】%msg%n%ex{full}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━%n"
+    console: "【%d{yyyy-MM-dd HH:mm:ss}】[%level] %logger{36} - %msg%n"
+
+huawei:
+  obs:
+    endpoint: obs.cn-north-4.myhuaweicloud.com
+    ak: your_obs_access_key
+    sk: your_obs_secret_key
+    bucket: your_bucket_name
+    base-url: https://your-bucket.obs.cn-north-4.myhuaweicloud.com
+    prefix: tombstone
+    download-dir: ./downloads
+
+llm:
+  base-url: https://your-llm-service-url:port
+  chat-path: /v1/chat/completions
+  model: Qwen2-7b
+
+chat:
+  base-url: http://127.0.0.1:9000
+  chat-path: /v1/chat

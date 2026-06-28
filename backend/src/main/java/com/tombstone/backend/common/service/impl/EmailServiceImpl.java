@@ -21,7 +21,7 @@ public class EmailServiceImpl implements EmailService {
 
   private final JavaMailSender mailSender;
 
-  @Value("${spring.mail.username:2571400460@qq.com}")
+  @Value("${spring.mail.username:your_email@example.com}")
   private String fromEmail;
 
   public EmailServiceImpl(JavaMailSender mailSender) {

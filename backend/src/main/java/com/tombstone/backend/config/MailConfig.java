@@ -18,16 +18,16 @@ import java.util.Properties;
 @Configuration
 public class MailConfig {
 
-  @Value("${spring.mail.host:smtp.qq.com}")
+  @Value("${spring.mail.host:smtp.example.com}")
   private String host;
 
   @Value("${spring.mail.port:587}")
   private int port;
 
-  @Value("${spring.mail.username:2571400460@qq.com}")
+  @Value("${spring.mail.username:your_email@example.com}")
   private String username;
 
-  @Value("${spring.mail.password:kngujcmncrrxebji}")
+  @Value("${spring.mail.password:your_email_password}")
   private String password;
 
   @Bean
